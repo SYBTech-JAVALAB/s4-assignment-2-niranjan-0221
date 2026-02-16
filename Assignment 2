@@ -1,0 +1,74 @@
+package student;
+import java.util.Scanner;
+import java.util.ArrayList;
+class student1{
+String name;
+int id;
+int marks;
+char grade;
+static int count = 0;
+final String Course_Name = "Java Programming";
+student1(){
+name = "NA";
+id = 0;
+marks = 0;
+
+grade = 'N';
+count++;
+}
+public student1(String n,int i,int m) {
+this.name = n;
+this.id = i;
+this.marks = m;
+this.grade = calculateGrade(m);
+count++;
+}
+char calculateGrade(int m) {
+if (m >= 90)
+return 'A';
+else if (m >= 80)
+return 'B';
+else if (m >= 70)
+return 'C';
+else if (m >= 60)
+return 'D';
+else
+return 'E';
+}
+void display() {
+System.out.println("\nCourse Name: "+Course_Name);
+System.out.println("Name : "+name);
+System.out.println("ID : "+id);
+System.out.println("Marks : "+marks);
+System.out.println("Grade : "+grade);
+}
+}
+public class Student {
+public static void main(String[] args) {
+Scanner sc = new Scanner(System.in);
+ArrayList<student1> students = new ArrayList<>();
+System.out.print("Enter number of students: ");
+
+int n = sc.nextInt();
+sc.nextLine();
+for (int i = 0; i < n; i++) {
+System.out.println("\nEnter details for Student " + (i + 1));
+System.out.println("Enter Name:");
+String name = sc.nextLine();
+System.out.println("Enter Id:");
+int id = sc.nextInt();
+System.out.println("Enter Marks");
+int marks = sc.nextInt();
+sc.nextLine();
+
+students.add(new student1(name, id, marks));
+}
+System.out.println("\n----- Student Details -----");
+
+for (student1 s : students) {
+s.display();
+}
+System.out.println("\nTotal Students Created: " + student1.count);
+sc.close();
+}
+}
